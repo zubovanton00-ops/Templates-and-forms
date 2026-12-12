@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Дневник программиста{% endblock %}
+
+{% block content %}
+    <h1>Дневник программиста</h1>
+
+    <form method="post">
+        <p>
+            <label>Заголовок: </label>
+            <input type="text" name="note_title">
+        </p>
+        <p>
+            <label>Текст: </label>
+            <textarea name="note_text"></textarea>
+        </p>
+        <button type="submit">Добавить запись</button>
+    </form>
+
+    <h3>Записи</h3>
+    {% if notes %}
+        <ul>
+            {% for title, text in notes.items() %}
+                <li><strong>{{ title }}</strong><br>{{ text }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Пока пусто.</p>
+    {% endif %}
+{% endblock %}
